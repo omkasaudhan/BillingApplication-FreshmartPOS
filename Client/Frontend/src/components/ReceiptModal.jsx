@@ -1,15 +1,36 @@
 import { useState } from 'react';
 import { STORE_INFO } from '../data/groceryData';
 
-export default function ReceiptModal({ bill, mode, onClose }) {
+export default function ReceiptModal({
+  bill,
+  mode,
+  isReprint = false,
+  onReprintBill,
+  onClose,
+}) {
   const [ebillSent, setEbillSent] = useState(false);
+  const [reprintMeta, setReprintMeta] = useState(null);
+  const [printing, setPrinting] = useState(false);
 
   if (!bill) return null;
 
   const isToken = mode === 'token' || mode === 'token-print';
   const isEBill = mode === 'save-ebill';
 
-  const handlePrint = () => {
+  const handlePrint = async () => {
+    if (isReprint && !isToken && onReprintBill) {
+      setPrinting(true);
+      try {
+        const res = await onReprintBill(bill);
+        if (res) {
+          setReprintMeta(res);
+          setTimeout(() => window.print(), 80);
+        }
+      } finally {
+        setPrinting(false);
+      }
+      return;
+    }
     window.print();
   };
 
@@ -63,6 +84,11 @@ export default function ReceiptModal({ bill, mode, onClose }) {
               <div className="pos-receipt-badge">
                 {isToken ? 'PACKING / PICKUP TOKEN' : 'TAX INVOICE'}
               </div>
+              {reprintMeta?.duplicateWatermarkRequired && (
+                <div className="badge text-bg-danger mt-1">
+                  DUPLICATE COPY &middot; REPRINT #{reprintMeta.reprintCount}
+                </div>
+              )}
             </div>
 
             <div className="pos-receipt-meta">
@@ -153,8 +179,18 @@ export default function ReceiptModal({ bill, mode, onClose }) {
           <button type="button" className="btn btn-outline-secondary btn-sm" onClick={onClose}>
             Close
           </button>
-          <button type="button" className="btn pos-btn-crimson btn-sm" onClick={handlePrint}>
-            <i className="bi bi-printer me-1"></i> Print {isToken ? 'Token' : 'Receipt'}
+          <button
+            type="button"
+            className="btn pos-btn-crimson btn-sm"
+            onClick={handlePrint}
+            disabled={printing}
+          >
+            <i className="bi bi-printer me-1"></i>{' '}
+            {printing
+              ? 'Authorizing...'
+              : isReprint && !isToken
+              ? 'Reprint Receipt'
+              : `Print ${isToken ? 'Token' : 'Receipt'}`}
           </button>
         </div>
       </div>

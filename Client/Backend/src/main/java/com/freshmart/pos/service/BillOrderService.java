@@ -1,5 +1,9 @@
 package com.freshmart.pos.service;
 
+import com.freshmart.pos.dto.AdminIntegrationDtos.PolicyDecisionDto;
+import com.freshmart.pos.dto.AdminIntegrationDtos.ReprintBillRequest;
+import com.freshmart.pos.dto.AdminIntegrationDtos.ReprintBillResponse;
+import com.freshmart.pos.dto.AdminIntegrationDtos.VoidBillRequest;
 import com.freshmart.pos.dto.BillOrderItemDto;
 import com.freshmart.pos.dto.BillOrderResponse;
 import com.freshmart.pos.dto.CreateOrderRequest;
@@ -19,6 +23,8 @@ import com.freshmart.pos.repository.CustomerRepository;
 import com.freshmart.pos.repository.ProductRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
@@ -44,17 +50,20 @@ public class BillOrderService {
     private final ProductRepository productRepository;
     private final BillingCounterRepository counterRepository;
     private final CustomerRepository customerRepository;
+    private final AdminPolicyBridgeService adminPolicyBridge;
 
     public BillOrderService(
         BillOrderRepository orderRepository,
         ProductRepository productRepository,
         BillingCounterRepository counterRepository,
-        CustomerRepository customerRepository
+        CustomerRepository customerRepository,
+        AdminPolicyBridgeService adminPolicyBridge
     ) {
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
         this.counterRepository = counterRepository;
         this.customerRepository = customerRepository;
+        this.adminPolicyBridge = adminPolicyBridge;
     }
 
     public List<BillOrderResponse> listOrders(String status, String mode, String query) {
@@ -98,6 +107,7 @@ public class BillOrderService {
 
     @Transactional
     public BillOrderResponse createOrder(CreateOrderRequest req) {
+        enforceCreateOrUpdatePolicy(null, req);
         long seq = nextOrderSequence();
         BillOrder order = new BillOrder();
         order.setBillNo("BL-" + seq);
@@ -111,9 +121,12 @@ public class BillOrderService {
             .orElseThrow(() -> new ResourceNotFoundException("Bill not found: " + billNo));
 
         if (existing.isPaid() || "Completed".equalsIgnoreCase(existing.getStatus())
-            || "Dispatched".equalsIgnoreCase(existing.getStatus())) {
-            throw new BusinessRuleException("Paid or completed bill " + existing.getBillNo() + " cannot be modified.");
+            || "Dispatched".equalsIgnoreCase(existing.getStatus())
+            || "Voided".equalsIgnoreCase(existing.getStatus())) {
+            throw new BusinessRuleException("Paid, completed, or voided bill " + existing.getBillNo() + " cannot be modified.");
         }
+
+        enforceCreateOrUpdatePolicy(existing, req);
 
         boolean wasStockDeducted = !"Hold".equalsIgnoreCase(existing.getStatus());
         if (wasStockDeducted) {
@@ -137,6 +150,28 @@ public class BillOrderService {
         if ("Hold".equalsIgnoreCase(existing.getStatus())) {
             throw new BusinessRuleException("Resume held bill " + existing.getBillNo() + " before editing.");
         }
+        if ("Voided".equalsIgnoreCase(existing.getStatus())) {
+            throw new BusinessRuleException("Voided bill " + existing.getBillNo() + " cannot be edited.");
+        }
+
+        String billState = resolveBillState(existing);
+        String action = "Token Issued".equalsIgnoreCase(existing.getStatus())
+            ? "edit_token_after_print"
+            : "edit_after_print";
+        Long counterId = existing.getCounter() != null ? existing.getCounter().getId() : null;
+        adminPolicyBridge.enforceFromContextIfActive(
+            null,
+            counterId,
+            billState,
+            action,
+            null,
+            minutesSince(existing.getCreatedAt()),
+            null,
+            null,
+            null,
+            req.note(),
+            true
+        );
 
         restoreOrderStock(existing);
         existing.clearItems();
@@ -240,6 +275,12 @@ public class BillOrderService {
             throw new BusinessRuleException("Resume a held bill before marking it paid.");
         }
 
+        Long counterId = order.getCounter() != null ? order.getCounter().getId() : null;
+        adminPolicyBridge.enforceFromContextIfActive(
+            null, counterId, resolveBillState(order), "mark_paid_quick",
+            null, minutesSince(order.getCreatedAt()), null, order.getPaymentMethod(), null, null, true
+        );
+
         order.setPaid(true);
         order.setPaidAmount(order.getTotal());
         order.setDueAmount(BigDecimal.ZERO);
@@ -260,6 +301,21 @@ public class BillOrderService {
         if ("Hold".equalsIgnoreCase(order.getStatus())) {
             throw new BusinessRuleException("Resume a held bill before settling payment.");
         }
+
+        Long counterId = order.getCounter() != null ? order.getCounter().getId() : null;
+        adminPolicyBridge.enforceFromContextIfActive(
+            null,
+            counterId,
+            resolveBillState(order),
+            "change_payment_after_print",
+            null,
+            minutesSince(order.getCreatedAt()),
+            null,
+            req.paymentMethod(),
+            null,
+            req.paymentReference(),
+            true
+        );
 
         String method = req.paymentMethod().trim();
         boolean isPartOrSplit = "Part Payment".equalsIgnoreCase(method) || "Split".equalsIgnoreCase(method);
@@ -316,6 +372,167 @@ public class BillOrderService {
         BillOrder saved = orderRepository.save(order);
         releaseCounterIfLinked(saved);
         return toResponse(saved);
+    }
+
+    @Transactional
+    public ReprintBillResponse reprintOrder(String billNo, ReprintBillRequest req) {
+        BillOrder order = orderRepository.findByBillNoIgnoreCase(billNo.trim())
+            .orElseThrow(() -> new ResourceNotFoundException("Bill not found: " + billNo));
+
+        if ("Hold".equalsIgnoreCase(order.getStatus())) {
+            throw new BusinessRuleException("Held bills have not been printed yet.");
+        }
+
+        int nextAttempt = order.getReprintCount() + 1;
+        Long counterId = (req != null && req.counterId() != null)
+            ? req.counterId()
+            : (order.getCounter() != null ? order.getCounter().getId() : null);
+
+        PolicyDecisionDto decision = adminPolicyBridge.enforceFromContextIfActive(
+            req != null ? req.username() : null,
+            counterId,
+            resolveBillState(order),
+            "reprint_bill",
+            nextAttempt,
+            minutesSince(order.getCreatedAt()),
+            null,
+            null,
+            req != null ? req.overrideSecret() : null,
+            null,
+            true
+        );
+
+        order.setReprintCount(nextAttempt);
+        BillOrder saved = orderRepository.save(order);
+        return new ReprintBillResponse(
+            toResponse(saved),
+            nextAttempt,
+            decision.duplicateWatermarkRequired(),
+            decision.approvedBy(),
+            decision.headline()
+        );
+    }
+
+    @Transactional
+    public BillOrderResponse voidOrder(String billNo, VoidBillRequest req) {
+        BillOrder order = orderRepository.findByBillNoIgnoreCase(billNo.trim())
+            .orElseThrow(() -> new ResourceNotFoundException("Bill not found: " + billNo));
+
+        if ("Voided".equalsIgnoreCase(order.getStatus())) {
+            throw new BusinessRuleException("Bill " + order.getBillNo() + " is already voided.");
+        }
+
+        String action = "Token Issued".equalsIgnoreCase(order.getStatus())
+            ? "void_token"
+            : ("Hold".equalsIgnoreCase(order.getStatus()) ? "hold_bill" : "void_printed_bill");
+        Long counterId = (req != null && req.counterId() != null)
+            ? req.counterId()
+            : (order.getCounter() != null ? order.getCounter().getId() : null);
+
+        adminPolicyBridge.enforceFromContextIfActive(
+            req != null ? req.username() : null,
+            counterId,
+            resolveBillState(order),
+            action,
+            null,
+            minutesSince(order.getCreatedAt()),
+            null,
+            null,
+            req != null ? req.overrideSecret() : null,
+            req != null ? req.reason() : null,
+            true
+        );
+
+        if (!"Hold".equalsIgnoreCase(order.getStatus())) {
+            restoreOrderStock(order);
+        }
+        order.setStatus("Voided");
+        order.setPaid(false);
+        if (req != null && req.reason() != null && !req.reason().isBlank()) {
+            order.setNote("VOIDED: " + req.reason().trim());
+        }
+        BillOrder saved = orderRepository.save(order);
+        releaseCounterIfLinked(saved);
+        return toResponse(saved);
+    }
+
+    private void enforceCreateOrUpdatePolicy(BillOrder existing, CreateOrderRequest req) {
+        String actionType = normalizeAction(req.actionType());
+        Double discPct = computeEffectiveDiscountPercent(req);
+
+        if (existing == null) {
+            String action = "hold".equals(actionType)
+                ? "hold_bill"
+                : (("token".equals(actionType) || "token-print".equals(actionType))
+                    ? "issue_token"
+                    : "create_bill");
+            adminPolicyBridge.enforceFromContextIfActive(
+                null,
+                req.counterId(),
+                "draft_cart",
+                action,
+                null,
+                0,
+                discPct,
+                req.paymentMethod(),
+                null,
+                req.note(),
+                false
+            );
+            return;
+        }
+
+        String existingAction = switch (existing.getStatus()) {
+            case "Hold" -> "edit_before_print";
+            case "Token Issued" -> "edit_token_before_prepare";
+            default -> "edit_after_print";
+        };
+        adminPolicyBridge.enforceFromContextIfActive(
+            null,
+            req.counterId(),
+            resolveBillState(existing),
+            existingAction,
+            null,
+            minutesSince(existing.getCreatedAt()),
+            discPct,
+            req.paymentMethod(),
+            null,
+            req.note(),
+            true
+        );
+    }
+
+    private Double computeEffectiveDiscountPercent(CreateOrderRequest req) {
+        if (req.discountValue() == null || req.discountValue().compareTo(BigDecimal.ZERO) <= 0) {
+            return 0.0;
+        }
+        if ("flat".equalsIgnoreCase(req.discountType())) {
+            BigDecimal estSub = BigDecimal.ZERO;
+            for (OrderLineRequest l : req.items()) {
+                Product p = productRepository.findById(l.productId()).orElse(null);
+                if (p != null) {
+                    estSub = estSub.add(p.getPrice().multiply(l.qty()));
+                }
+            }
+            if (estSub.compareTo(BigDecimal.ZERO) <= 0) return 0.0;
+            return req.discountValue().multiply(HUNDRED).divide(estSub, 2, RoundingMode.HALF_UP).doubleValue();
+        }
+        return req.discountValue().doubleValue();
+    }
+
+    private String resolveBillState(BillOrder order) {
+        if ("Hold".equalsIgnoreCase(order.getStatus())) return "held_bill";
+        if ("Token Issued".equalsIgnoreCase(order.getStatus())) return "token_issued";
+        if (order.isPaid() || "Completed".equalsIgnoreCase(order.getStatus())
+            || "Dispatched".equalsIgnoreCase(order.getStatus())) {
+            return "completed_paid";
+        }
+        return "printed_unpaid";
+    }
+
+    private int minutesSince(LocalDateTime createdAt) {
+        if (createdAt == null) return 0;
+        return (int) Math.max(0, Duration.between(createdAt, LocalDateTime.now()).toMinutes());
     }
 
     private void releaseCounterIfLinked(BillOrder order) {

@@ -14,9 +14,12 @@ export default function NavBar({
   onOpenSupport,
   onOpenStoreInfo,
   onLogout,
+  onOpenBillerAuth,
   storeOpen,
   billerName,
+  billerSession,
   backendConnected,
+  adminConnected,
 }) {
   const [billQuery, setBillQuery] = useState('');
   const [tokenQuery, setTokenQuery] = useState('');
@@ -53,11 +56,32 @@ export default function NavBar({
         <span>
           <strong>{STORE_INFO.brandName}</strong> &nbsp;·&nbsp; {STORE_INFO.branch} &nbsp;—&nbsp; {STORE_INFO.platformSubtitle}
         </span>
-        <span className="pos-microbar-right">
-          <span className={`badge me-2 ${backendConnected ? 'text-bg-success' : 'text-bg-secondary'}`} style={{ fontSize: '9.5px' }}>
+        <span className="pos-microbar-right d-flex align-items-center gap-2">
+          <span className={`badge ${backendConnected ? 'text-bg-success' : 'text-bg-secondary'}`} style={{ fontSize: '9.5px' }}>
             {backendConnected ? 'API Connected' : 'Local Demo Mode'}
           </span>
-          GSTIN: {STORE_INFO.gstin} &nbsp;|&nbsp; Cashier: <strong>{billerName || STORE_INFO.billerName}</strong>
+          {backendConnected && (
+            <span className={`badge ${adminConnected ? 'text-bg-primary' : 'text-bg-warning text-dark'}`} style={{ fontSize: '9.5px' }}>
+              {adminConnected ? 'Admin Policy Linked' : 'Admin Offline'}
+            </span>
+          )}
+          <span>GSTIN: {STORE_INFO.gstin}</span>
+          <span>|</span>
+          <button
+            type="button"
+            className="btn btn-link btn-sm p-0 text-decoration-none text-dark"
+            style={{ fontSize: '11px' }}
+            onClick={onOpenBillerAuth}
+            title="Login different biller or change biller name"
+          >
+            Cashier:{' '}
+            <strong>
+              {billerSession?.fullName
+                ? `${billerSession.fullName} (@${billerSession.username})`
+                : billerName || STORE_INFO.billerName}
+            </strong>{' '}
+            <span className="text-danger fw-semibold">(Switch)</span>
+          </button>
         </span>
       </div>
 
@@ -94,6 +118,20 @@ export default function NavBar({
             onClick={onNewOrder}
           >
             New Order
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1 text-nowrap"
+            style={{ height: 30, fontSize: '12px' }}
+            onClick={onOpenBillerAuth}
+            title="Login different biller or change biller name"
+          >
+            <i className="bi bi-person-badge text-danger"></i>
+            <span className="d-none d-sm-inline fw-semibold">
+              {billerSession?.fullName ? billerSession.fullName.split(' ')[0] : billerName || 'biller'}
+            </span>
+            <i className="bi bi-arrow-left-right text-muted" style={{ fontSize: '10px' }}></i>
           </button>
 
           <form className="pos-nav-search d-none d-md-flex" onSubmit={handleBillSubmit}>

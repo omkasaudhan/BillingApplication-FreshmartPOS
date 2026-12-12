@@ -1,26 +1,62 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
+let operatorUsername = '';
+
+export function setPosOperatorUsername(username) {
+  operatorUsername = username ? String(username).trim() : '';
+}
+
+export function getPosOperatorUsername() {
+  return operatorUsername;
+}
+
 async function request(path, options = {}) {
+  const extraHeaders = {};
+  if (operatorUsername) {
+    extraHeaders['X-Pos-User'] = operatorUsername;
+  }
+  if (options.overrideSecret) {
+    extraHeaders['X-Pos-Override-Secret'] = options.overrideSecret;
+  }
+  if (options.auditReason) {
+    extraHeaders['X-Pos-Reason'] = options.auditReason;
+  }
+
+  const fetchOptions = { ...options };
+  delete fetchOptions.overrideSecret;
+  delete fetchOptions.auditReason;
+
   const response = await fetch(`${API_BASE}${path}`, {
+    ...fetchOptions,
     headers: {
       'Content-Type': 'application/json',
-      ...(options.headers || {}),
+      ...extraHeaders,
+      ...(fetchOptions.headers || {}),
     },
-    ...options,
   });
 
   if (!response.ok) {
     let message = `Request failed (${response.status})`;
+    let decision = null;
+    let authGate = null;
     try {
       const errBody = await response.json();
       if (errBody?.message) {
         message = errBody.message;
+      }
+      if (errBody?.decision) {
+        decision = errBody.decision;
+      }
+      if (errBody?.authGate) {
+        authGate = errBody.authGate;
       }
     } catch {
       // ignore non-JSON error body
     }
     const err = new Error(message);
     err.status = response.status;
+    err.decision = decision;
+    err.authGate = authGate;
     throw err;
   }
 
@@ -31,6 +67,17 @@ async function request(path, options = {}) {
 }
 
 export const posApi = {
+  // Operator Authentication & Admin Policy Integration
+  getAdminStatus: () => request('/auth/admin-status'),
+  loginBiller: (payload) =>
+    request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+  logoutBiller: (payload) =>
+    request('/auth/logout', { method: 'POST', body: JSON.stringify(payload) }),
+  getBillerPermissions: (username) =>
+    request(`/auth/users/${encodeURIComponent(username)}/permissions`),
+  authorizePolicy: (payload) =>
+    request('/auth/authorize', { method: 'POST', body: JSON.stringify(payload) }),
+
   // Products & Inventory
   getProducts: (params = {}) => {
     const qs = new URLSearchParams();
@@ -41,14 +88,15 @@ export const posApi = {
     return request(`/products${suffix}`);
   },
   getProductByBarcode: (barcode) => request(`/products/barcode/${encodeURIComponent(barcode)}`),
-  createProduct: (payload) =>
-    request('/products', { method: 'POST', body: JSON.stringify(payload) }),
-  toggleProductAvailability: (id) =>
-    request(`/products/${encodeURIComponent(id)}/toggle`, { method: 'PATCH' }),
-  adjustProductStock: (id, delta) =>
+  createProduct: (payload, opts = {}) =>
+    request('/products', { method: 'POST', body: JSON.stringify(payload), ...opts }),
+  toggleProductAvailability: (id, opts = {}) =>
+    request(`/products/${encodeURIComponent(id)}/toggle`, { method: 'PATCH', ...opts }),
+  adjustProductStock: (id, delta, opts = {}) =>
     request(`/products/${encodeURIComponent(id)}/stock`, {
       method: 'PATCH',
       body: JSON.stringify({ delta }),
+      ...opts,
     }),
 
   // Customers
@@ -73,32 +121,47 @@ export const posApi = {
     return request(`/orders${suffix}`);
   },
   getOrderByBillNo: (billNo) => request(`/orders/${encodeURIComponent(billNo)}`),
-  createOrder: (payload) =>
-    request('/orders', { method: 'POST', body: JSON.stringify(payload) }),
-  updateOrder: (billNo, payload) =>
+  createOrder: (payload, opts = {}) =>
+    request('/orders', { method: 'POST', body: JSON.stringify(payload), ...opts }),
+  updateOrder: (billNo, payload, opts = {}) =>
     request(`/orders/${encodeURIComponent(billNo)}`, {
       method: 'PUT',
       body: JSON.stringify(payload),
+      ...opts,
     }),
-  updateOrderDetails: (billNo, payload) =>
+  updateOrderDetails: (billNo, payload, opts = {}) =>
     request(`/orders/${encodeURIComponent(billNo)}/details`, {
       method: 'PUT',
       body: JSON.stringify(payload),
+      ...opts,
     }),
   resumeOrder: (billNo) =>
     request(`/orders/${encodeURIComponent(billNo)}/resume`, { method: 'POST' }),
-  markOrderPaid: (billNo) =>
-    request(`/orders/${encodeURIComponent(billNo)}/pay`, { method: 'PATCH' }),
-  settleOrder: (billNo, payload) =>
+  markOrderPaid: (billNo, opts = {}) =>
+    request(`/orders/${encodeURIComponent(billNo)}/pay`, { method: 'PATCH', ...opts }),
+  settleOrder: (billNo, payload, opts = {}) =>
     request(`/orders/${encodeURIComponent(billNo)}/settle`, {
       method: 'POST',
       body: JSON.stringify(payload),
+      ...opts,
+    }),
+  reprintOrder: (billNo, payload = {}, opts = {}) =>
+    request(`/orders/${encodeURIComponent(billNo)}/reprint`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      ...opts,
+    }),
+  voidOrder: (billNo, payload = {}, opts = {}) =>
+    request(`/orders/${encodeURIComponent(billNo)}/void`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      ...opts,
     }),
 
   // Cash Flow Ledger
   getCashFlow: () => request('/cash-flow'),
-  addCashFlow: (payload) =>
-    request('/cash-flow', { method: 'POST', body: JSON.stringify(payload) }),
+  addCashFlow: (payload, opts = {}) =>
+    request('/cash-flow', { method: 'POST', body: JSON.stringify(payload), ...opts }),
 
   // Reports
   getReport: (type, params = {}) => {
@@ -127,6 +190,6 @@ export const posApi = {
 
   // Store Settings
   getSettings: () => request('/settings'),
-  updateSettings: (payload) =>
-    request('/settings', { method: 'PUT', body: JSON.stringify(payload) }),
+  updateSettings: (payload, opts = {}) =>
+    request('/settings', { method: 'PUT', body: JSON.stringify(payload), ...opts }),
 };

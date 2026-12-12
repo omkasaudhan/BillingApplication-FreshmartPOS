@@ -19,9 +19,14 @@ import org.springframework.transaction.annotation.Transactional;
 public class ProductService {
 
     private final ProductRepository productRepository;
+    private final AdminPolicyBridgeService adminPolicyBridge;
 
-    public ProductService(ProductRepository productRepository) {
+    public ProductService(
+        ProductRepository productRepository,
+        AdminPolicyBridgeService adminPolicyBridge
+    ) {
         this.productRepository = productRepository;
+        this.adminPolicyBridge = adminPolicyBridge;
     }
 
     public List<Product> listProducts(String category, String query, boolean lowStockOnly) {
@@ -52,6 +57,9 @@ public class ProductService {
 
     @Transactional
     public Product createProduct(ProductRequest req) {
+        adminPolicyBridge.enforceFromContextIfActive(
+            null, null, "draft_cart", "adjust_inventory_stock", null, 0, null, null, null, req.name(), true
+        );
         String barcode = (req.barcode() != null && !req.barcode().isBlank())
             ? req.barcode().trim()
             : generateUniqueBarcode();
@@ -81,6 +89,9 @@ public class ProductService {
 
     @Transactional
     public Product toggleAvailability(String id) {
+        adminPolicyBridge.enforceFromContextIfActive(
+            null, null, "draft_cart", "toggle_item_availability", null, 0, null, null, null, id, true
+        );
         Product product = productRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + id));
         product.setAvailable(!product.isAvailable());
@@ -89,6 +100,9 @@ public class ProductService {
 
     @Transactional
     public Product adjustStock(String id, BigDecimal delta) {
+        adminPolicyBridge.enforceFromContextIfActive(
+            null, null, "draft_cart", "adjust_inventory_stock", null, 0, null, null, null, id, true
+        );
         Product product = productRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + id));
         BigDecimal nextStock = product.getStock().add(delta).max(BigDecimal.ZERO);

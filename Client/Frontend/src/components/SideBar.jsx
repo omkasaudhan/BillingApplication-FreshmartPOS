@@ -10,7 +10,9 @@ export default function SideBar({
   onSelectReport,
   onCheckUpdates,
   onLogout,
+  onOpenBillerAuth,
   billerName,
+  billerSession,
 }) {
   const [reportsExpanded, setReportsExpanded] = useState(false);
 
@@ -142,8 +144,21 @@ export default function SideBar({
             <span>Ref ID : {STORE_INFO.refId}</span>
             <span>Version : {STORE_INFO.version}</span>
           </div>
-          <div className="pos-sidebar-biller-row">
-            Biller Name : {billerName}
+          <div className="pos-sidebar-biller-row d-flex align-items-center justify-content-between gap-2">
+            <span className="text-truncate">
+              Biller : {billerSession?.fullName ? `${billerSession.fullName} (@${billerSession.username})` : billerName}
+            </span>
+            <button
+              type="button"
+              className="btn btn-outline-light btn-sm py-0 px-2"
+              style={{ fontSize: '10px' }}
+              onClick={() => {
+                onClose();
+                if (onOpenBillerAuth) onOpenBillerAuth();
+              }}
+            >
+              Switch
+            </button>
           </div>
         </div>
       </aside>

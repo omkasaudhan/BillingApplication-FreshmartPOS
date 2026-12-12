@@ -16,9 +16,14 @@ import org.springframework.transaction.annotation.Transactional;
 public class CashFlowService {
 
     private final CashFlowEntryRepository cashFlowRepository;
+    private final AdminPolicyBridgeService adminPolicyBridge;
 
-    public CashFlowService(CashFlowEntryRepository cashFlowRepository) {
+    public CashFlowService(
+        CashFlowEntryRepository cashFlowRepository,
+        AdminPolicyBridgeService adminPolicyBridge
+    ) {
         this.cashFlowRepository = cashFlowRepository;
+        this.adminPolicyBridge = adminPolicyBridge;
     }
 
     public List<CashFlowEntry> listEntries() {
@@ -27,6 +32,9 @@ public class CashFlowService {
 
     @Transactional
     public CashFlowEntry addEntry(CashFlowRequest req) {
+        adminPolicyBridge.enforceFromContextIfActive(
+            null, null, "draft_cart", "open_cash_flow", null, 0, null, null, null, req.note(), true
+        );
         String type = req.type().trim();
         BigDecimal absAmount = req.amount().abs();
         boolean outflow = "Expense".equalsIgnoreCase(type) || "Withdrawal".equalsIgnoreCase(type);

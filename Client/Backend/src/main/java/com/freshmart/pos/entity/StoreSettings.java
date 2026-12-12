@@ -58,6 +58,9 @@ public class StoreSettings {
     @Column(name = "show_banner", nullable = false)
     private boolean showBanner = true;
 
+    @Column(name = "authenticated_operator", length = 80)
+    private String authenticatedOperator;
+
     public StoreSettings() {
     }
 
@@ -155,5 +158,13 @@ public class StoreSettings {
 
     public void setShowBanner(boolean showBanner) {
         this.showBanner = showBanner;
+    }
+
+    public String getAuthenticatedOperator() {
+        return authenticatedOperator;
+    }
+
+    public void setAuthenticatedOperator(String authenticatedOperator) {
+        this.authenticatedOperator = authenticatedOperator;
     }
 }

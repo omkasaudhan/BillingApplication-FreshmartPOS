@@ -14,9 +14,14 @@ import org.springframework.transaction.annotation.Transactional;
 public class StoreSettingsService {
 
     private final StoreSettingsRepository settingsRepository;
+    private final AdminPolicyBridgeService adminPolicyBridge;
 
-    public StoreSettingsService(StoreSettingsRepository settingsRepository) {
+    public StoreSettingsService(
+        StoreSettingsRepository settingsRepository,
+        AdminPolicyBridgeService adminPolicyBridge
+    ) {
         this.settingsRepository = settingsRepository;
+        this.adminPolicyBridge = adminPolicyBridge;
     }
 
     @Transactional
@@ -27,6 +32,9 @@ public class StoreSettingsService {
 
     @Transactional
     public StoreSettings updateSettings(StoreSettingsRequest req) {
+        adminPolicyBridge.enforceFromContextIfActive(
+            null, null, "draft_cart", "toggle_store_open_close", null, 0, null, null, null, null, true
+        );
         StoreSettings settings = getSettings();
         settings.setBillerName(req.billerName().trim());
         settings.setStoreOpen(req.storeOpen());

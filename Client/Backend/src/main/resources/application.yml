@@ -21,3 +21,9 @@ spring:
         format_sql: true
         jdbc:
           time_zone: Asia/Kolkata
+
+freshmart:
+  admin:
+    base-url: ${ADMIN_BACKEND_URL:http://localhost:8082}
+    enabled: ${ADMIN_ENFORCEMENT_ENABLED:true}
+    fail-open-when-offline: ${ADMIN_FAIL_OPEN:true}

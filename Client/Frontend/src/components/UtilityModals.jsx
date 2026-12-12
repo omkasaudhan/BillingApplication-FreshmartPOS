@@ -81,6 +81,7 @@ export function SettingsView({
   showBanner,
   setShowBanner,
   onSaveSettings,
+  onOpenBillerAuth,
 }) {
   const [savedMsg, setSavedMsg] = useState(false);
 
@@ -102,7 +103,21 @@ export function SettingsView({
         <div className="bg-white border rounded-2 p-4" style={{ maxWidth: 640 }}>
           <form onSubmit={handleSave} className="d-flex flex-column gap-3">
             <div>
-              <label className="form-label small fw-semibold">Active Cashier / Biller Name</label>
+              <div className="d-flex justify-content-between align-items-center mb-1">
+                <label className="form-label small fw-semibold mb-0">
+                  Active Cashier / Biller Name
+                </label>
+                {onOpenBillerAuth && (
+                  <button
+                    type="button"
+                    className="btn btn-outline-danger btn-sm py-0 px-2"
+                    style={{ fontSize: '11px' }}
+                    onClick={onOpenBillerAuth}
+                  >
+                    <i className="bi bi-person-badge me-1"></i>Login / Switch Biller
+                  </button>
+                )}
+              </div>
               <input
                 type="text"
                 className="form-control form-control-sm"

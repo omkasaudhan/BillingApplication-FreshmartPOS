@@ -7,7 +7,7 @@ import {
   INITIAL_CUSTOMERS,
   STORE_INFO,
 } from './data/groceryData';
-import { posApi } from './api/posApi';
+import { getPosOperatorUsername, posApi, setPosOperatorUsername } from './api/posApi';
 import NavBar from './components/NavBar';
 import SideBar from './components/SideBar';
 import BillingView from './components/BillingView';
@@ -19,7 +19,20 @@ import ReportsView from './components/ReportsView';
 import ReceiptModal from './components/ReceiptModal';
 import SettleBillModal from './components/SettleBillModal';
 import OrderDetailsModal from './components/OrderDetailsModal';
+import BillerAuthModal from './components/BillerAuthModal';
+import PolicyOverrideModal from './components/PolicyOverrideModal';
 import { AlertsView, SettingsView, UtilityModal } from './components/UtilityModals';
+
+const BILLER_SESSION_KEY = 'freshmart_pos_biller_session_v1';
+
+function loadStoredBillerSession() {
+  try {
+    const raw = localStorage.getItem(BILLER_SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
 
 const INITIAL_CASH_FLOW = [
   { id: 1, type: 'Opening Float', amount: 5000, note: 'Morning shift drawer', time: '08:00 AM' },
@@ -61,14 +74,39 @@ function App() {
   const [splitPayment, setSplitPayment] = useState(null);
 
   // Global UI state
-  const [billerName, setBillerName] = useState(STORE_INFO.billerName);
+  const [billerSession, setBillerSession] = useState(() => {
+    const restored = loadStoredBillerSession();
+    if (restored?.username) {
+      setPosOperatorUsername(restored.username);
+    }
+    return restored;
+  });
+  const [adminConnected, setAdminConnected] = useState(false);
+  const [billerName, setBillerName] = useState(
+    () => loadStoredBillerSession()?.username || STORE_INFO.billerName
+  );
   const [storeOpen, setStoreOpen] = useState(true);
   const [showBanner, setShowBanner] = useState(true);
   const [receiptModal, setReceiptModal] = useState(null);
   const [settleModal, setSettleModal] = useState(null);
   const [orderDetailModal, setOrderDetailModal] = useState(null);
   const [utilityModal, setUtilityModal] = useState(null);
+  const [billerAuthOpen, setBillerAuthOpen] = useState(false);
+  const [policyChallenge, setPolicyChallenge] = useState(null);
   const [toastMsg, setToastMsg] = useState('');
+
+  useEffect(() => {
+    setPosOperatorUsername(billerSession?.username || '');
+    try {
+      if (billerSession) {
+        localStorage.setItem(BILLER_SESSION_KEY, JSON.stringify(billerSession));
+      } else {
+        localStorage.removeItem(BILLER_SESSION_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [billerSession]);
 
   const showToast = useCallback((msg) => {
     setToastMsg(msg);
@@ -98,7 +136,10 @@ function App() {
     setCashEntries(data.cashList);
 
     if (data.settings) {
-      setBillerName(data.settings.billerName || STORE_INFO.billerName);
+      const currentOp = getPosOperatorUsername();
+      setBillerName((prev) =>
+        currentOp ? currentOp : data.settings.billerName || prev || STORE_INFO.billerName
+      );
       setStoreOpen(Boolean(data.settings.storeOpen));
       setShowBanner(Boolean(data.settings.showBanner));
     }
@@ -118,9 +159,26 @@ function App() {
         if (!cancelled) {
           applyFetchedState(data);
         }
+        const adminStat = await posApi.getAdminStatus().catch(() => null);
+        if (!cancelled && adminStat) {
+          setAdminConnected(Boolean(adminStat.adminConnected));
+          const activeOp = getPosOperatorUsername() || adminStat.activeOperator;
+          if (adminStat.adminConnected && activeOp) {
+            try {
+              const freshUser = await posApi.getBillerPermissions(activeOp);
+              if (!cancelled && freshUser) {
+                setBillerSession(freshUser);
+                setBillerName(freshUser.username);
+              }
+            } catch {
+              // ignore if active user is not found in admin
+            }
+          }
+        }
       } catch {
         if (!cancelled) {
           setBackendConnected(false);
+          setAdminConnected(false);
         }
       }
     })();
@@ -311,7 +369,7 @@ function App() {
   };
 
   // Save / Print / EBill / Token (updates existing open/token order when editingOrder is active)
-  const handleSaveBill = async (actionType, totals) => {
+  const handleSaveBill = async (actionType, totals, overrideOpts = {}) => {
     if (cart.length === 0) return;
 
     const isUpdatingEditableOrder = editingOrder && !isOrderSettled(editingOrder);
@@ -335,8 +393,8 @@ function App() {
         };
 
         const savedOrder = isUpdatingEditableOrder
-          ? await posApi.updateOrder(editingOrder.billNo, payload)
-          : await posApi.createOrder(payload);
+          ? await posApi.updateOrder(editingOrder.billNo, payload, overrideOpts)
+          : await posApi.createOrder(payload, overrideOpts);
 
         setOrders((prev) =>
           isUpdatingEditableOrder
@@ -346,12 +404,26 @@ function App() {
         await refreshAfterOrder();
 
         if (actionType !== 'save') {
-          setReceiptModal({ bill: savedOrder, mode: actionType });
+          setReceiptModal({ bill: savedOrder, mode: actionType, isReprint: false });
         } else {
           showToast(`Bill ${savedOrder.billNo} saved (₹${savedOrder.total})`);
         }
         resetActiveBill();
+        setPolicyChallenge(null);
       } catch (err) {
+        if (err.decision === 'AUTH_REQUIRED' && !overrideOpts.overrideSecret) {
+          setPolicyChallenge({
+            actionLabel: isUpdatingEditableOrder ? `Update ${editingOrder.billNo}` : 'Create Bill',
+            authGate: err.authGate,
+            message: err.message,
+            askReason: isUpdatingEditableOrder,
+            onAuthorize: (retryOpts) => handleSaveBill(actionType, totals, retryOpts),
+          });
+          return;
+        }
+        if (overrideOpts.overrideSecret) {
+          throw err;
+        }
         showToast(err.message || 'Unable to save bill');
       }
       return;
@@ -462,7 +534,7 @@ function App() {
   };
 
   // Put bill on Hold (updates existing editable order if open)
-  const handleHoldBill = async (totals) => {
+  const handleHoldBill = async (totals, overrideOpts = {}) => {
     if (cart.length === 0) return;
 
     const isUpdatingEditableOrder = editingOrder && !isOrderSettled(editingOrder);
@@ -482,8 +554,8 @@ function App() {
           items: cart.map((c) => ({ productId: c.id, qty: c.qty })),
         };
         const heldOrder = isUpdatingEditableOrder
-          ? await posApi.updateOrder(editingOrder.billNo, payload)
-          : await posApi.createOrder(payload);
+          ? await posApi.updateOrder(editingOrder.billNo, payload, overrideOpts)
+          : await posApi.createOrder(payload, overrideOpts);
 
         setOrders((prev) =>
           isUpdatingEditableOrder
@@ -492,8 +564,22 @@ function App() {
         );
         await refreshAfterOrder();
         resetActiveBill();
+        setPolicyChallenge(null);
         showToast(`Bill ${heldOrder.billNo} placed on Hold`);
       } catch (err) {
+        if (err.decision === 'AUTH_REQUIRED' && !overrideOpts.overrideSecret) {
+          setPolicyChallenge({
+            actionLabel: `Hold Bill — ${activeCounter.name}`,
+            authGate: err.authGate,
+            message: err.message,
+            askReason: false,
+            onAuthorize: (retryOpts) => handleHoldBill(totals, retryOpts),
+          });
+          return;
+        }
+        if (overrideOpts.overrideSecret) {
+          throw err;
+        }
         showToast(err.message || 'Unable to hold bill');
       }
       return;
@@ -583,23 +669,38 @@ function App() {
     showToast(`Resumed ${targetOrder.billNo} in Billing Screen`);
   };
 
-  const handleConfirmSettle = async (billNo, payload) => {
+  const handleConfirmSettle = async (billNo, payload, overrideOpts = {}) => {
     const fromReports = Boolean(settleModal?.fromReports);
     if (backendConnected) {
-      const settled = await posApi.settleOrder(billNo, payload);
-      setOrders((prev) => prev.map((o) => (o.billNo === billNo ? settled : o)));
-      await refreshAfterOrder();
-      if (editingOrder?.billNo === billNo) {
-        resetActiveBill();
+      try {
+        const settled = await posApi.settleOrder(billNo, payload, overrideOpts);
+        setOrders((prev) => prev.map((o) => (o.billNo === billNo ? settled : o)));
+        await refreshAfterOrder();
+        if (editingOrder?.billNo === billNo) {
+          resetActiveBill();
+        }
+        setSettleModal(null);
+        setPolicyChallenge(null);
+        showToast(
+          fromReports
+            ? `Payment updated for ${billNo} (${settled.paymentMethod})`
+            : settled.paid
+            ? `Bill ${billNo} settled via ${settled.paymentMethod} — ${settled.counter} is now available`
+            : `Part payment ₹${settled.paidAmount} recorded for ${billNo} (Due ₹${settled.dueAmount}) — ${settled.counter} is now available`
+        );
+      } catch (err) {
+        if (err.decision === 'AUTH_REQUIRED' && !overrideOpts.overrideSecret) {
+          setPolicyChallenge({
+            actionLabel: `Change Payment Options — ${billNo}`,
+            authGate: err.authGate,
+            message: err.message,
+            askReason: false,
+            onAuthorize: (retryOpts) => handleConfirmSettle(billNo, payload, retryOpts),
+          });
+          return;
+        }
+        throw err;
       }
-      setSettleModal(null);
-      showToast(
-        fromReports
-          ? `Payment updated for ${billNo} (${settled.paymentMethod})`
-          : settled.paid
-          ? `Bill ${billNo} settled via ${settled.paymentMethod} — ${settled.counter} is now available`
-          : `Part payment ₹${settled.paidAmount} recorded for ${billNo} (Due ₹${settled.dueAmount}) — ${settled.counter} is now available`
-      );
       return;
     }
 
@@ -656,12 +757,29 @@ function App() {
     );
   };
 
-  const handleUpdateOrderDetails = async (billNo, payload) => {
+  const handleUpdateOrderDetails = async (billNo, payload, overrideOpts = {}) => {
     if (backendConnected) {
-      const updated = await posApi.updateOrderDetails(billNo, payload);
-      setOrders((prev) => prev.map((o) => (o.billNo === billNo ? updated : o)));
-      await refreshAfterOrder();
-      showToast(`Updated order ${updated.billNo} (₹${updated.total})`);
+      try {
+        const updated = await posApi.updateOrderDetails(billNo, payload, overrideOpts);
+        setOrders((prev) => prev.map((o) => (o.billNo === billNo ? updated : o)));
+        await refreshAfterOrder();
+        setOrderDetailModal(null);
+        setPolicyChallenge(null);
+        showToast(`Updated order ${updated.billNo} (₹${updated.total})`);
+      } catch (err) {
+        if (err.decision === 'AUTH_REQUIRED' && !overrideOpts.overrideSecret) {
+          setPolicyChallenge({
+            actionLabel: `Edit Printed Bill — ${billNo}`,
+            authGate: err.authGate,
+            message: err.message,
+            askReason: true,
+            defaultReason: payload.note || '',
+            onAuthorize: (retryOpts) => handleUpdateOrderDetails(billNo, payload, retryOpts),
+          });
+          return;
+        }
+        throw err;
+      }
       return;
     }
 
@@ -746,6 +864,61 @@ function App() {
       )
     );
     showToast(`Marked ${billNo} as Paid`);
+  };
+
+  const handleReprintBill = async (bill, overrideOpts = {}) => {
+    if (!backendConnected) {
+      return {
+        order: bill,
+        reprintCount: 1,
+        duplicateWatermarkRequired: true,
+        message: 'Reprint authorized (local mode)',
+      };
+    }
+
+    try {
+      const res = await posApi.reprintOrder(
+        bill.billNo,
+        {
+          username: billerSession?.username || null,
+          counterId: activeCounter?.id || null,
+          overrideSecret: overrideOpts.overrideSecret || null,
+        },
+        overrideOpts
+      );
+      if (res?.order) {
+        setOrders((prev) => prev.map((o) => (o.billNo === bill.billNo ? res.order : o)));
+      }
+      setPolicyChallenge(null);
+      showToast(
+        res?.approvedBy
+          ? `Reprint #${res.reprintCount} approved by ${res.approvedBy}`
+          : `Reprint #${res.reprintCount} authorized for ${bill.billNo}`
+      );
+      return res;
+    } catch (err) {
+      if (err.decision === 'AUTH_REQUIRED' && !overrideOpts.overrideSecret) {
+        return new Promise((resolve, reject) => {
+          setPolicyChallenge({
+            actionLabel: `Reprint Tax Invoice — ${bill.billNo}`,
+            authGate: err.authGate,
+            message: err.message,
+            askReason: false,
+            onAuthorize: async (retryOpts) => {
+              const retryRes = await handleReprintBill(bill, retryOpts);
+              resolve(retryRes);
+              return retryRes;
+            },
+            onCancel: () => reject(new Error('Reprint cancelled')),
+          });
+        }).catch(() => null);
+      }
+      if (overrideOpts.overrideSecret) {
+        throw err;
+      }
+      showToast(err.message || 'Reprint blocked by Admin policy');
+      return null;
+    }
   };
 
   // Navbar search handlers
@@ -1003,6 +1176,10 @@ function App() {
   };
 
   const handleSaveSettings = async (settingsPayload) => {
+    if (billerSession && settingsPayload.billerName !== billerSession.username) {
+      setBillerSession(null);
+      setPosOperatorUsername('');
+    }
     if (backendConnected) {
       try {
         const updated = await posApi.updateSettings(settingsPayload);
@@ -1012,7 +1189,87 @@ function App() {
       } catch (err) {
         showToast(err.message || 'Unable to update settings');
       }
+    } else {
+      setBillerName(settingsPayload.billerName);
+      setStoreOpen(Boolean(settingsPayload.storeOpen));
+      setShowBanner(Boolean(settingsPayload.showBanner));
     }
+  };
+
+  const handleLoginBiller = async ({ username, password, quickPin, counterId }) => {
+    if (!backendConnected) {
+      setBillerSession({
+        username,
+        fullName: username,
+        roleId: 'local',
+        permissions: null,
+      });
+      setBillerName(username);
+      if (counterId) {
+        const matched = counters.find((c) => c.id === counterId);
+        if (matched) setActiveCounter(matched);
+      }
+      showToast(`Signed in as ${username} (Local Demo Mode)`);
+      return;
+    }
+
+    const res = await posApi.loginBiller({ username, password, quickPin, counterId });
+    if (res?.user) {
+      setBillerSession(res.user);
+      setPosOperatorUsername(res.user.username);
+      setBillerName(res.user.username);
+      setAdminConnected(true);
+      if (counterId) {
+        const matched = counters.find((c) => c.id === counterId);
+        if (matched) setActiveCounter(matched);
+      }
+      showToast(
+        `Signed in as ${res.user.fullName} (@${res.user.username} · ${res.user.roleId})`
+      );
+    }
+  };
+
+  const handleChangeLocalBillerName = async (nextName) => {
+    const prevUser = billerSession?.username;
+    setBillerSession(null);
+    setPosOperatorUsername('');
+    setBillerName(nextName);
+    if (backendConnected) {
+      if (prevUser) {
+        await posApi
+          .logoutBiller({ username: prevUser, counterId: activeCounter?.id || null })
+          .catch(() => {});
+      }
+      try {
+        const updated = await posApi.updateSettings({
+          billerName: nextName,
+          storeOpen,
+          showBanner,
+        });
+        setBillerName(updated.billerName || nextName);
+      } catch (err) {
+        showToast(err.message || 'Updated local biller name');
+        return;
+      }
+    }
+    showToast(`Biller changed to "${nextName}"`);
+  };
+
+  const handleLogoutBiller = async () => {
+    const prevName = billerSession?.fullName || billerName;
+    if (backendConnected && billerSession?.username) {
+      await posApi
+        .logoutBiller({
+          username: billerSession.username,
+          counterId: activeCounter?.id || null,
+        })
+        .catch(() => {});
+    }
+    setBillerSession(null);
+    setPosOperatorUsername('');
+    setBillerName(STORE_INFO.billerName);
+    setBillerAuthOpen(true);
+    showToast(`Signed out "${prevName}". Sign in with next biller.`);
   };
 
   return (
@@ -1032,13 +1289,16 @@ function App() {
           setUtilityModal({
             type: 'info',
             title: `Store Status — ${STORE_INFO.branch}`,
-            message: `Store is currently ${storeOpen ? 'OPEN' : 'CLOSED'}. GSTIN: ${STORE_INFO.gstin}. Active Cashier: ${billerName}. Backend: ${backendConnected ? 'Connected' : 'Local Demo Mode'}.`,
+            message: `Store is currently ${storeOpen ? 'OPEN' : 'CLOSED'}. GSTIN: ${STORE_INFO.gstin}. Active Cashier: ${billerSession?.fullName ? `${billerSession.fullName} (@${billerSession.username})` : billerName}. Backend: ${backendConnected ? 'Connected' : 'Local Demo Mode'}.`,
           })
         }
-        onLogout={() => showToast(`Cashier "${billerName}" shift locked — ready for next sign-in.`)}
+        onLogout={handleLogoutBiller}
+        onOpenBillerAuth={() => setBillerAuthOpen(true)}
         storeOpen={storeOpen}
         billerName={billerName}
+        billerSession={billerSession}
         backendConnected={backendConnected}
+        adminConnected={adminConnected}
       />
 
       {showBanner && (
@@ -1078,8 +1338,10 @@ function App() {
           setActiveView('reports');
         }}
         onCheckUpdates={() => showToast(`POS v${STORE_INFO.version} is up to date.`)}
-        onLogout={() => showToast(`Cashier "${billerName}" logged out cleanly.`)}
+        onLogout={handleLogoutBiller}
+        onOpenBillerAuth={() => setBillerAuthOpen(true)}
         billerName={billerName}
+        billerSession={billerSession}
       />
 
       <main className="pos-main-workspace">
@@ -1117,7 +1379,7 @@ function App() {
             onViewEditingReceipt={() => {
               const target = orders.find((o) => o.billNo === editingOrder?.billNo);
               if (target) {
-                setReceiptModal({ bill: target, mode: 'save-print' });
+                setReceiptModal({ bill: target, mode: 'save-print', isReprint: true });
               }
             }}
           />
@@ -1148,7 +1410,9 @@ function App() {
             orders={orders}
             initialTab={ordersTab}
             initialQuery={ordersSearchQuery}
-            onViewReceipt={(order) => setReceiptModal({ bill: order, mode: 'save-print' })}
+            onViewReceipt={(order) =>
+              setReceiptModal({ bill: order, mode: 'save-print', isReprint: true })
+            }
             onResumeOrder={handleResumeOrder}
             onTogglePaid={handleTogglePaid}
             onSettleOrder={(order) => {
@@ -1181,7 +1445,9 @@ function App() {
             items={items}
             customers={customers}
             backendConnected={backendConnected}
-            onViewReceipt={(order) => setReceiptModal({ bill: order, mode: 'save-print' })}
+            onViewReceipt={(order) =>
+              setReceiptModal({ bill: order, mode: 'save-print', isReprint: true })
+            }
             onViewOrderDetails={(order) => setOrderDetailModal({ order, mode: 'view' })}
             onEditOrderDetails={(order) => setOrderDetailModal({ order, mode: 'edit' })}
             onOpenPaymentUpdate={handleOpenPaymentFromReports}
@@ -1206,6 +1472,7 @@ function App() {
             showBanner={showBanner}
             setShowBanner={setShowBanner}
             onSaveSettings={handleSaveSettings}
+            onOpenBillerAuth={() => setBillerAuthOpen(true)}
           />
         )}
       </main>
@@ -1214,6 +1481,8 @@ function App() {
         <ReceiptModal
           bill={receiptModal.bill}
           mode={receiptModal.mode}
+          isReprint={Boolean(receiptModal.isReprint)}
+          onReprintBill={handleReprintBill}
           onClose={() => setReceiptModal(null)}
         />
       )}
@@ -1252,7 +1521,7 @@ function App() {
           }}
           onViewReceipt={(order) => {
             setOrderDetailModal(null);
-            setReceiptModal({ bill: order, mode: 'save-print' });
+            setReceiptModal({ bill: order, mode: 'save-print', isReprint: true });
           }}
         />
       )}
@@ -1264,6 +1533,32 @@ function App() {
           customers={customers}
           cashEntries={cashEntries}
           onAddCashEntry={handleAddCashEntry}
+        />
+      )}
+
+      {billerAuthOpen && (
+        <BillerAuthModal
+          billerName={billerName}
+          billerSession={billerSession}
+          counters={counters}
+          activeCounter={activeCounter}
+          backendConnected={backendConnected}
+          adminConnected={adminConnected}
+          onClose={() => setBillerAuthOpen(false)}
+          onLoginSuccess={handleLoginBiller}
+          onChangeLocalBillerName={handleChangeLocalBillerName}
+          onLogoutBiller={handleLogoutBiller}
+        />
+      )}
+
+      {policyChallenge && (
+        <PolicyOverrideModal
+          challenge={policyChallenge}
+          onClose={() => {
+            if (policyChallenge.onCancel) policyChallenge.onCancel();
+            setPolicyChallenge(null);
+          }}
+          onRetryWithOverride={policyChallenge.onAuthorize}
         />
       )}
 

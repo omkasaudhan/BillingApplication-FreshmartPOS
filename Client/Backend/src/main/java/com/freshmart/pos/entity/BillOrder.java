@@ -120,6 +120,9 @@ public class BillOrder {
     @Column(length = 500)
     private String note;
 
+    @Column(name = "reprint_count", columnDefinition = "integer default 0")
+    private Integer reprintCount = 0;
+
     @OneToMany(mappedBy = "billOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BillOrderItem> items = new ArrayList<>();
 
@@ -338,6 +341,14 @@ public class BillOrder {
 
     public void setNote(String note) {
         this.note = note;
+    }
+
+    public int getReprintCount() {
+        return reprintCount != null ? reprintCount : 0;
+    }
+
+    public void setReprintCount(int reprintCount) {
+        this.reprintCount = reprintCount;
     }
 
     public List<BillOrderItem> getItems() {

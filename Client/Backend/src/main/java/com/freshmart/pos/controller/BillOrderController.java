@@ -1,5 +1,8 @@
 package com.freshmart.pos.controller;
 
+import com.freshmart.pos.dto.AdminIntegrationDtos.ReprintBillRequest;
+import com.freshmart.pos.dto.AdminIntegrationDtos.ReprintBillResponse;
+import com.freshmart.pos.dto.AdminIntegrationDtos.VoidBillRequest;
 import com.freshmart.pos.dto.BillOrderResponse;
 import com.freshmart.pos.dto.CreateOrderRequest;
 import com.freshmart.pos.dto.SettleOrderRequest;
@@ -83,5 +86,21 @@ public class BillOrderController {
         @Valid @RequestBody SettleOrderRequest request
     ) {
         return billOrderService.settleOrder(billNo, request);
+    }
+
+    @PostMapping("/{billNo}/reprint")
+    public ReprintBillResponse reprintOrder(
+        @PathVariable String billNo,
+        @RequestBody(required = false) ReprintBillRequest request
+    ) {
+        return billOrderService.reprintOrder(billNo, request);
+    }
+
+    @PostMapping("/{billNo}/void")
+    public BillOrderResponse voidOrder(
+        @PathVariable String billNo,
+        @RequestBody(required = false) VoidBillRequest request
+    ) {
+        return billOrderService.voidOrder(billNo, request);
     }
 }
