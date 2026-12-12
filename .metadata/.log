@@ -1,0 +1,982 @@
+!SESSION 2026-12-11 23:40:55.310 -----------------------------------------------
+eclipse.buildId=4.36.0.20250605-1300
+java.version=21.0.7
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-12-11 23:41:56.981
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-12-11 23:43:05.025
+!MESSAGE Logback config file: C:\Users\omkas\Desktop\BillingApplication\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.100.20250418-1315.xml
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-12-11 23:43:52.719
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\omkas'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-12 00:30:37.267
+!MESSAGE Invalid cookie header: "set-cookie: __cf_bm=st54kRKoDk3EKxEZluOkLSOOUFf3UvVXdPKacvR39gk-1797015637.589673-1.0.1.1-PZEEpj_dfCl7QoZUpWgMM30vjpxc2AerLxBuDXXu8VbrixyZkoPf3pLt1l.eXMFysrClQoPKmglJaFvLI5dkEbaAqGDbtJ.BPyBNGpCvkACVBzbF1S4cCVG7RQzOmwP.; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=maven.org; Expires=Fri, 11 Dec 2026 19:30:37 GMT". Invalid 'expires' attribute: Fri, 11 Dec 2026 19:30:37 GMT
+
+!ENTRY org.eclipse.lsp4e 4 0 2026-12-12 01:00:55.623
+!MESSAGE Unexpected null value present!
+!STACK 0
+java.lang.IllegalStateException: Unexpected null value present!
+	at org.eclipse.lsp4e.internal.NullSafetyHelper.castNonNull(NullSafetyHelper.java:36)
+	at org.eclipse.lsp4e.operations.semanticTokens.SemanticTokensClient.requestFullSemanticTokens(SemanticTokensClient.java:45)
+	at org.eclipse.lsp4e.operations.semanticTokens.SemanticHighlightReconcilerStrategy.fullReconcile(SemanticHighlightReconcilerStrategy.java:239)
+	at org.eclipse.lsp4e.operations.semanticTokens.SemanticHighlightReconcilerStrategy.initialReconcile(SemanticHighlightReconcilerStrategy.java:258)
+	at org.eclipse.ui.internal.genericeditor.CompositeReconcilerStrategy.initialReconcile(CompositeReconcilerStrategy.java:48)
+	at org.eclipse.jface.text.reconciler.Reconciler.initialProcess(Reconciler.java:223)
+	at org.eclipse.jface.text.reconciler.AbstractReconciler$BackgroundThread.run(AbstractReconciler.java:177)
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:00:56.893
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jakartaee/application-client_9.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:00:56.894
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jakartaee/jobXML_2_0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:00:56.895
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jakartaee/beans_3_0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:00:56.896
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jaxb/bindingschema_3_0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:00:56.903
+!MESSAGE The given URI https://jakarta.ee/xml/ns/validation/validation-configuration-3.0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:00:56.907
+!MESSAGE The given URI http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_1.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-12-12 01:01:05.996
+!MESSAGE Could not get hover region due to timeout after 1000 milliseconds
+!STACK 0
+java.util.concurrent.TimeoutException
+	at java.base/java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at org.eclipse.lsp4e.operations.hover.LSPTextHover.getHoverRegion(LSPTextHover.java:151)
+	at org.eclipse.ui.internal.genericeditor.hover.CompositeTextHover.getHoverRegion(CompositeTextHover.java:101)
+	at org.eclipse.jface.text.TextViewerHoverManager.computeInformation(TextViewerHoverManager.java:128)
+	at org.eclipse.jface.text.AbstractInformationControlManager.doShowInformation(AbstractInformationControlManager.java:1101)
+	at org.eclipse.jface.text.AbstractHoverInformationControlManager$MouseTracker.mouseHover(AbstractHoverInformationControlManager.java:511)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:246)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:91)
+	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4338)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1214)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4136)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3724)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1151)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1042)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:678)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:583)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:173)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:185)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:219)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:149)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:115)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:467)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:298)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:627)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1431)
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-12-12 01:01:07.003
+!MESSAGE Could not get hover information due to timeout after 1000 milliseconds
+!STACK 0
+java.util.concurrent.TimeoutException
+	at java.base/java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at org.eclipse.lsp4e.operations.hover.LSPTextHover.getHoverInfo(LSPTextHover.java:73)
+	at org.eclipse.ui.internal.genericeditor.hover.CompositeTextHover.getHoverInfo2(CompositeTextHover.java:60)
+	at org.eclipse.jface.text.TextViewerHoverManager$1.run(TextViewerHoverManager.java:155)
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-12-12 01:01:10.493
+!MESSAGE Could not get hover region due to timeout after 1000 milliseconds
+!STACK 0
+java.util.concurrent.TimeoutException
+	at java.base/java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at org.eclipse.lsp4e.operations.hover.LSPTextHover.getHoverRegion(LSPTextHover.java:151)
+	at org.eclipse.ui.internal.genericeditor.hover.CompositeTextHover.getHoverRegion(CompositeTextHover.java:101)
+	at org.eclipse.jface.text.TextViewerHoverManager.computeInformation(TextViewerHoverManager.java:128)
+	at org.eclipse.jface.text.AbstractInformationControlManager.doShowInformation(AbstractInformationControlManager.java:1101)
+	at org.eclipse.jface.text.AbstractHoverInformationControlManager$MouseTracker.mouseHover(AbstractHoverInformationControlManager.java:511)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:246)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:91)
+	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4338)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1214)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4136)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3724)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1151)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1042)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:678)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:583)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:173)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:185)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:219)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:149)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:115)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:467)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:298)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:627)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1431)
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:13:42.202
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jakartaee/application-client_9.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:13:42.213
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jakartaee/jobXML_2_0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:13:42.214
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jakartaee/beans_3_0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:13:42.214
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jaxb/bindingschema_3_0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:13:42.221
+!MESSAGE The given URI https://jakarta.ee/xml/ns/validation/validation-configuration-3.0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 01:13:42.225
+!MESSAGE The given URI http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_1.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-12-12 02:25:17.884
+!MESSAGE Could not get hover region due to timeout after 1000 milliseconds
+!STACK 0
+java.util.concurrent.TimeoutException
+	at java.base/java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at org.eclipse.lsp4e.operations.hover.LSPTextHover.getHoverRegion(LSPTextHover.java:151)
+	at org.eclipse.ui.internal.genericeditor.hover.CompositeTextHover.getHoverRegion(CompositeTextHover.java:101)
+	at org.eclipse.jface.text.TextViewerHoverManager.computeInformation(TextViewerHoverManager.java:128)
+	at org.eclipse.jface.text.AbstractInformationControlManager.doShowInformation(AbstractInformationControlManager.java:1101)
+	at org.eclipse.jface.text.AbstractHoverInformationControlManager$MouseTracker.mouseHover(AbstractHoverInformationControlManager.java:511)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:246)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:91)
+	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4338)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1214)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4136)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3724)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1151)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1042)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:678)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:583)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:173)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:185)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:219)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:149)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:115)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:467)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:298)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:627)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1431)
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-12-12 02:25:18.919
+!MESSAGE Could not get hover information due to timeout after 1000 milliseconds
+!STACK 0
+java.util.concurrent.TimeoutException
+	at java.base/java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at org.eclipse.lsp4e.operations.hover.LSPTextHover.getHoverInfo(LSPTextHover.java:73)
+	at org.eclipse.ui.internal.genericeditor.hover.CompositeTextHover.getHoverInfo2(CompositeTextHover.java:60)
+	at org.eclipse.jface.text.TextViewerHoverManager$1.run(TextViewerHoverManager.java:155)
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 02:25:53.977
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jakartaee/application-client_9.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 02:25:53.978
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jakartaee/jobXML_2_0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 02:25:53.979
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jakartaee/beans_3_0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 02:25:53.979
+!MESSAGE The given URI https://jakarta.ee/xml/ns/jaxb/bindingschema_3_0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 02:25:53.984
+!MESSAGE The given URI https://jakarta.ee/xml/ns/validation/validation-configuration-3.0.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.wildwebdeveloper.xml 2 0 2026-12-12 02:25:53.987
+!MESSAGE The given URI http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_1.xsd from org.eclipse.jst.standard.schemas could not be resolved for local access
+
+!ENTRY org.eclipse.lsp4e 4 0 2026-12-12 02:25:54.273
+!MESSAGE Unexpected null value present!
+!STACK 0
+java.lang.IllegalStateException: Unexpected null value present!
+	at org.eclipse.lsp4e.internal.NullSafetyHelper.castNonNull(NullSafetyHelper.java:36)
+	at org.eclipse.lsp4e.operations.semanticTokens.SemanticTokensClient.requestFullSemanticTokens(SemanticTokensClient.java:45)
+	at org.eclipse.lsp4e.operations.semanticTokens.SemanticHighlightReconcilerStrategy.fullReconcile(SemanticHighlightReconcilerStrategy.java:239)
+	at org.eclipse.lsp4e.operations.semanticTokens.SemanticHighlightReconcilerStrategy.initialReconcile(SemanticHighlightReconcilerStrategy.java:258)
+	at org.eclipse.ui.internal.genericeditor.CompositeReconcilerStrategy.initialReconcile(CompositeReconcilerStrategy.java:48)
+	at org.eclipse.jface.text.reconciler.Reconciler.initialProcess(Reconciler.java:223)
+	at org.eclipse.jface.text.reconciler.AbstractReconciler$BackgroundThread.run(AbstractReconciler.java:177)
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:50.609
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:50.670
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:50.990
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:51.011
+!MESSAGE Unable to locate executable for jdk-21.0.12.1
+!STACK 1
+org.eclipse.core.runtime.CoreException: Unable to locate executable for jdk-21.0.12.1
+	at org.eclipse.jdt.launching.AbstractVMRunner.abort(AbstractVMRunner.java:56)
+	at org.eclipse.jdt.internal.launching.StandardVMRunner.constructProgramString(StandardVMRunner.java:275)
+	at org.eclipse.jdt.internal.launching.StandardVMRunner.getCommandLine(StandardVMRunner.java:442)
+	at org.eclipse.jdt.internal.launching.StandardVMRunner.run(StandardVMRunner.java:528)
+	at org.eclipse.jdt.launching.AbstractVMInstall.evaluateSystemProperties(AbstractVMInstall.java:387)
+	at org.eclipse.jdt.internal.launching.environments.ExecutionEnvironmentAnalyzer.isFoundation1_0(ExecutionEnvironmentAnalyzer.java:231)
+	at org.eclipse.jdt.internal.launching.environments.ExecutionEnvironmentAnalyzer.analyze(ExecutionEnvironmentAnalyzer.java:135)
+	at org.eclipse.jdt.internal.launching.environments.Analyzer.analyze(Analyzer.java:43)
+	at org.eclipse.jdt.internal.launching.environments.EnvironmentsManager.analyze(EnvironmentsManager.java:432)
+	at org.eclipse.jdt.internal.launching.environments.EnvironmentsManager.initializeCompatibilities(EnvironmentsManager.java:339)
+	at org.eclipse.jdt.internal.launching.environments.ExecutionEnvironment.init(ExecutionEnvironment.java:185)
+	at org.eclipse.jdt.internal.launching.environments.ExecutionEnvironment.getDefaultVM(ExecutionEnvironment.java:227)
+	at org.eclipse.jdt.internal.launching.JREContainerInitializer.resolveVM(JREContainerInitializer.java:179)
+	at org.eclipse.jdt.internal.launching.JREContainerInitializer.resolveVM(JREContainerInitializer.java:146)
+	at org.eclipse.jdt.internal.launching.JREContainerInitializer.initialize(JREContainerInitializer.java:63)
+	at org.eclipse.jdt.internal.core.JavaModelManager.initializeContainer(JavaModelManager.java:3223)
+	at org.eclipse.jdt.internal.core.JavaModelManager$11.run(JavaModelManager.java:3111)
+	at org.eclipse.core.internal.resources.Workspace.run(Workspace.java:2457)
+	at org.eclipse.core.internal.resources.Workspace.run(Workspace.java:2482)
+	at org.eclipse.jdt.internal.core.JavaModelManager.initializeAllContainers(JavaModelManager.java:3169)
+	at org.eclipse.jdt.internal.core.JavaModelManager.getClasspathContainer(JavaModelManager.java:2145)
+	at org.eclipse.jdt.core.JavaCore.getClasspathContainer(JavaCore.java:3976)
+	at org.eclipse.jdt.internal.core.JavaProject.resolveClasspath(JavaProject.java:3159)
+	at org.eclipse.jdt.internal.core.JavaProject.resolveClasspath(JavaProject.java:3083)
+	at org.eclipse.jdt.internal.core.ClasspathEntry.validateClasspath(ClasspathEntry.java:1874)
+	at org.eclipse.jdt.internal.core.SetClasspathOperation.verify(SetClasspathOperation.java:125)
+	at org.eclipse.jdt.internal.core.JavaModelOperation.runOperation(JavaModelOperation.java:810)
+	at org.eclipse.jdt.internal.core.JavaProject.setRawClasspath(JavaProject.java:3526)
+	at org.eclipse.jdt.internal.core.JavaProject.setRawClasspath(JavaProject.java:3486)
+	at org.eclipse.jdt.internal.core.JavaProject.setRawClasspath(JavaProject.java:3542)
+	at org.eclipse.jst.common.project.facet.core.internal.JavaFacetUtil.resetClasspath(JavaFacetUtil.java:221)
+	at org.eclipse.jst.common.project.facet.core.internal.JavaFacetInstallDelegate.execute(JavaFacetInstallDelegate.java:106)
+	at org.eclipse.wst.common.project.facet.core.internal.FacetedProject.callDelegate(FacetedProject.java:1477)
+	at org.eclipse.wst.common.project.facet.core.internal.FacetedProject.modifyInternal(FacetedProject.java:441)
+	at org.eclipse.wst.common.project.facet.core.internal.FacetedProject.mergeChangesInternal(FacetedProject.java:1181)
+	at org.eclipse.wst.common.project.facet.core.internal.FacetedProject$5.run(FacetedProject.java:1099)
+	at org.eclipse.core.internal.resources.Workspace.run(Workspace.java:2457)
+	at org.eclipse.core.internal.resources.Workspace.run(Workspace.java:2482)
+	at org.eclipse.wst.common.project.facet.core.internal.FacetedProject.mergeChanges(FacetedProject.java:1109)
+	at org.eclipse.wst.common.project.facet.core.internal.FacetedProjectWorkingCopy.commitChanges(FacetedProjectWorkingCopy.java:2020)
+	at org.eclipse.wst.common.project.facet.ui.internal.ConvertProjectToFacetedFormRunnable.run(ConvertProjectToFacetedFormRunnable.java:86)
+	at org.eclipse.jface.operation.ModalContext$ModalContextThread.run(ModalContext.java:123)
+!SUBENTRY 1 org.eclipse.jdt.launching 4 150 2026-12-12 02:28:51.131
+!MESSAGE Unable to locate executable for jdk-21.0.12.1
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:52.937
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:52.940
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.841
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.843
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.861
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.863
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.865
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.867
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.923
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.925
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.991
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.993
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.995
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:55.997
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:56.001
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:56.003
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:56.005
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:56.007
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:56.013
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:56.015
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.362
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.363
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.365
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.367
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.369
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.372
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.374
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.375
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.380
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.381
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.382
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.384
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.387
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.389
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.391
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.392
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.497
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.499
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.500
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.502
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.504
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.506
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.508
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:28:57.510
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.ui 4 0 2026-12-12 02:29:44.459
+!MESSAGE Unhandled event loop exception
+!STACK 0
+java.lang.NullPointerException: Cannot invoke "org.eclipse.wst.common.project.facet.core.IPreset.getType()" because "preset" is null
+	at org.eclipse.wst.common.project.facet.core.internal.FacetedProjectFrameworkImpl.deletePreset(FacetedProjectFrameworkImpl.java:384)
+	at org.eclipse.wst.common.project.facet.core.ProjectFacetsManager.deletePreset(ProjectFacetsManager.java:231)
+	at org.eclipse.wst.common.project.facet.ui.internal.FacetsSelectionPanel.handleDeletePreset(FacetsSelectionPanel.java:909)
+	at org.eclipse.wst.common.project.facet.ui.internal.FacetsSelectionPanel$2.widgetSelected(FacetsSelectionPanel.java:228)
+	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:286)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:91)
+	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4338)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1214)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4136)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3724)
+	at org.eclipse.jface.window.Window.runEventLoop(Window.java:823)
+	at org.eclipse.jface.window.Window.open(Window.java:799)
+	at org.eclipse.ui.dialogs.PropertyDialogAction.run(PropertyDialogAction.java:154)
+	at org.eclipse.jface.action.Action.runWithEvent(Action.java:474)
+	at org.eclipse.jface.action.ActionContributionItem.handleWidgetSelection(ActionContributionItem.java:581)
+	at org.eclipse.jface.action.ActionContributionItem.lambda$4(ActionContributionItem.java:415)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:91)
+	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4338)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1214)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4136)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3724)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1151)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1042)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:678)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:583)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:173)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:185)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:219)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:149)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:115)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:467)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:298)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:627)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1431)
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.005
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.007
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.058
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.059
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.060
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.061
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.063
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.064
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.072
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.073
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.091
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.092
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.093
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.094
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.095
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.097
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.098
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.100
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.103
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.104
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.343
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.344
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.345
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.348
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.350
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.351
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.352
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.352
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.355
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.356
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.357
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.358
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.359
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.360
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.361
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.363
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.371
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.372
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.373
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.375
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.376
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.377
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.378
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:24.380
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:59.153
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:32:59.157
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:14.126
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:14.131
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:14.135
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:19.065
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:19.070
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:21.154
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:21.162
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:21.166
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:22.353
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:22.357
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:43.771
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:43.773
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:43.774
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:43.775
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:45.568
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:45.570
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:45.573
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:45.574
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:45.576
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:45.578
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:33:45.580
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.ui 4 0 2026-12-12 02:38:05.319
+!MESSAGE Unhandled event loop exception
+!STACK 0
+org.eclipse.swt.SWTException: Widget is disposed
+	at org.eclipse.swt.SWT.error(SWT.java:4945)
+	at org.eclipse.swt.SWT.error(SWT.java:4860)
+	at org.eclipse.swt.SWT.error(SWT.java:4831)
+	at org.eclipse.swt.widgets.Widget.error(Widget.java:507)
+	at org.eclipse.swt.widgets.Widget.checkWidget(Widget.java:426)
+	at org.eclipse.swt.widgets.Menu.indexOf(Menu.java:832)
+	at org.eclipse.swt.widgets.Menu.wmTimer(Menu.java:1352)
+	at org.eclipse.swt.widgets.Control.WM_TIMER(Control.java:5715)
+	at org.eclipse.swt.widgets.Control.windowProc(Control.java:4863)
+	at org.eclipse.swt.widgets.Canvas.windowProc(Canvas.java:336)
+	at org.eclipse.swt.widgets.Decorations.windowProc(Decorations.java:1494)
+	at org.eclipse.swt.widgets.Shell.windowProc(Shell.java:2387)
+	at org.eclipse.swt.widgets.Display.windowProc(Display.java:5106)
+	at org.eclipse.swt.internal.win32.OS.TrackPopupMenu(Native Method)
+	at org.eclipse.swt.widgets.Menu._setVisible(Menu.java:241)
+	at org.eclipse.swt.widgets.Display.runPopups(Display.java:4177)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3718)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1151)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1042)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:678)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:583)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:173)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:185)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:219)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:149)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:115)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:467)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:298)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:627)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:575)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1431)
+
+!ENTRY org.eclipse.equinox.p2.transport.ecf 2 0 2026-12-12 02:38:12.835
+!MESSAGE Connection to https://public.dhe.ibm.com/ibmdl/export/pub/software/websphere/wasdev/updates/libertyAdapter/2023-09/site.xml failed on PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target. Retry attempt 0 started
+!STACK 0
+javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:383)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:326)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:321)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1318)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1195)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1138)
+	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:393)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:476)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:447)
+	at java.base/sun.security.ssl.TransportContext.dispatch(TransportContext.java:206)
+	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:172)
+	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1506)
+	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1421)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:455)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:426)
+	at org.apache.hc.client5.http.ssl.SSLConnectionSocketFactory.executeHandshake(SSLConnectionSocketFactory.java:350)
+	at org.apache.hc.client5.http.ssl.SSLConnectionSocketFactory.createLayeredSocket(SSLConnectionSocketFactory.java:318)
+	at org.apache.hc.client5.http.ssl.SSLConnectionSocketFactory.createLayeredSocket(SSLConnectionSocketFactory.java:303)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder.lambda$setSSLSocketFactory$0(PoolingHttpClientConnectionManagerBuilder.java:125)
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:231)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:490)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:164)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:174)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:144)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:150)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:113)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:110)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:183)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:106)
+	at org.eclipse.ecf.provider.filetransfer.httpclient5.HttpClientRetrieveFileTransfer.performConnect(HttpClientRetrieveFileTransfer.java:1009)
+	at org.eclipse.ecf.provider.filetransfer.httpclient5.HttpClientRetrieveFileTransfer$1.performFileTransfer(HttpClientRetrieveFileTransfer.java:997)
+	at org.eclipse.ecf.filetransfer.FileTransferJob.run(FileTransferJob.java:76)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:388)
+	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:271)
+	at java.base/sun.security.validator.Validator.validate(Validator.java:256)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:230)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:132)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1302)
+	... 35 more
+Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(SunCertPathBuilder.java:148)
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(SunCertPathBuilder.java:129)
+	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:297)
+	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:383)
+	... 40 more
+
+!ENTRY org.eclipse.equinox.p2.transport.ecf 2 0 2026-12-12 02:38:17.530
+!MESSAGE Connection to https://public.dhe.ibm.com/ibmdl/export/pub/software/websphere/wasdev/updates/libertyAdapter/2023-09/p2.index failed on PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target. Retry attempt 0 started
+!STACK 0
+javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:383)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:326)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:321)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1318)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1195)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1138)
+	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:393)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:476)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:447)
+	at java.base/sun.security.ssl.TransportContext.dispatch(TransportContext.java:206)
+	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:172)
+	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1506)
+	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1421)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:455)
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:426)
+	at org.apache.hc.client5.http.ssl.SSLConnectionSocketFactory.executeHandshake(SSLConnectionSocketFactory.java:350)
+	at org.apache.hc.client5.http.ssl.SSLConnectionSocketFactory.createLayeredSocket(SSLConnectionSocketFactory.java:318)
+	at org.apache.hc.client5.http.ssl.SSLConnectionSocketFactory.createLayeredSocket(SSLConnectionSocketFactory.java:303)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder.lambda$setSSLSocketFactory$0(PoolingHttpClientConnectionManagerBuilder.java:125)
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:231)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:490)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:164)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:174)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:144)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:150)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:113)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:110)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:183)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:106)
+	at org.eclipse.ecf.provider.filetransfer.httpclient5.HttpClientRetrieveFileTransfer.performConnect(HttpClientRetrieveFileTransfer.java:1009)
+	at org.eclipse.ecf.provider.filetransfer.httpclient5.HttpClientRetrieveFileTransfer$1.performFileTransfer(HttpClientRetrieveFileTransfer.java:997)
+	at org.eclipse.ecf.filetransfer.FileTransferJob.run(FileTransferJob.java:76)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:388)
+	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:271)
+	at java.base/sun.security.validator.Validator.validate(Validator.java:256)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:230)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:132)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1302)
+	... 35 more
+Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(SunCertPathBuilder.java:148)
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(SunCertPathBuilder.java:129)
+	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:297)
+	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:383)
+	... 40 more
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:19.098
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:19.104
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:19.106
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:19.108
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:19.110
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:19.111
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:19.112
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.757
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.761
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.815
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.818
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.820
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.821
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.823
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.824
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.831
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.832
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.836
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:20.837
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:22.765
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:22.771
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:22.773
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:22.774
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:22.781
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:22.782
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:22.783
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:22.784
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:22.785
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:37.987
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:43.499
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:43.501
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:47.862
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:47.866
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:47.868
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:47.872
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:38:47.874
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:39:17.452
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:39:17.456
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:39:17.458
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:39:17.460
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.jdt.launching 4 4 2026-12-12 02:39:17.461
+!MESSAGE Could not determine Java version for location D:\download\jdk-21_windows-x64_bin\jdk-21.0.12.1.
+
+!ENTRY org.eclipse.core.jobs 2 2 2026-12-12 02:40:37.948
+!MESSAGE Job found still running after platform shutdown.  Jobs should be canceled by the plugin that scheduled them during shutdown: org.eclipse.wst.server.ui.ServerUIUtil$1RefreshJob RUNNING
+	 at java.base/java.lang.Object.wait0(Native Method)
+	 at java.base/java.lang.Object.wait(Object.java:366)
+	 at java.base/java.lang.Thread.join(Thread.java:2079)
+	 at java.base/java.lang.Thread.join(Thread.java:2155)
+	 at org.eclipse.wst.server.discovery.internal.ExtensionUtility.getAllExtensions(ExtensionUtility.java:531)
+	 at org.eclipse.wst.server.discovery.internal.ExtensionUtility.refreshServerAdapters(ExtensionUtility.java:683)
+	 at org.eclipse.wst.server.discovery.Discovery.refreshServerAdapters(Discovery.java:68)
+	 at org.eclipse.wst.server.ui.ServerUIUtil$1RefreshJob.run(ServerUIUtil.java:109)
+	 at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SESSION 2026-12-12 03:15:16.431 -----------------------------------------------
+eclipse.buildId=4.36.0.20250605-1300
+java.version=21.0.7
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-12-12 03:15:33.347
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-12-12 03:16:16.719
+!MESSAGE Logback config file: C:\Users\omkas\Desktop\BillingApplication\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.100.20250418-1315.xml
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-12-12 03:16:43.107
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\omkas'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.

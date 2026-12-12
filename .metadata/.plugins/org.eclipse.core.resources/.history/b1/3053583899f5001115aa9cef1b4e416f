@@ -1,0 +1,13 @@
+package com.freshmart.pos;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DemoApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(PosApplication.class, args);
+	}
+
+}
