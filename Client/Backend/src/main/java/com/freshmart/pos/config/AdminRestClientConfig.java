@@ -17,8 +17,8 @@ public class AdminRestClientConfig {
         @Value("${freshmart.admin.base-url:http://localhost:8082}") String adminBaseUrl
     ) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(2000);
-        factory.setReadTimeout(3500);
+        factory.setConnectTimeout(15000);
+        factory.setReadTimeout(30000);
         return RestClient.builder()
             .baseUrl(adminBaseUrl)
             .requestFactory(factory)

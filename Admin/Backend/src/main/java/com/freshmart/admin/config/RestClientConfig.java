@@ -14,8 +14,8 @@ public class RestClientConfig {
         @Value("${freshmart.client.base-url:http://localhost:8081}") String clientBaseUrl
     ) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(2000);
-        factory.setReadTimeout(3000);
+        factory.setConnectTimeout(15000);
+        factory.setReadTimeout(30000);
         return RestClient.builder()
             .baseUrl(clientBaseUrl)
             .requestFactory(factory)

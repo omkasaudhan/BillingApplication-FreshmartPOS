@@ -2,7 +2,7 @@ const API_BASE = import.meta.env.VITE_ADMIN_API_BASE_URL || '/api';
 
 async function request(path, options = {}) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 4000);
+  const timer = setTimeout(() => controller.abort(), 45000);
   try {
     const response = await fetch(`${API_BASE}${path}`, {
       signal: controller.signal,

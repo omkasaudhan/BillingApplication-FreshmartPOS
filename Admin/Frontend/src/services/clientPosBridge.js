@@ -2,7 +2,9 @@ export async function fetchLiveCountersFromClient(existingCounters) {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 3000);
-    const response = await fetch('/pos-api/counters', {
+    const CLIENT_API_BASE = import.meta.env.VITE_CLIENT_API_BASE_URL || '/pos-api';
+    const response = await fetch(`${CLIENT_API_BASE}/counters`, {
+    // const response = await fetch('/pos-api/counters', {
       signal: controller.signal,
       headers: { Accept: 'application/json' },
     });
